@@ -32,8 +32,8 @@ final readonly class VariantChoice
     ) {}
 
     /**
-     * @param  array<string, mixed>  $card
-     * @return array<string, mixed>
+     * @param  array<mixed>  $card
+     * @return array<mixed>
      */
     public function shown(array $card): array
     {
@@ -58,8 +58,8 @@ final readonly class VariantChoice
     }
 
     /**
-     * @param  array<string, mixed>  $card
-     * @return array<string, mixed>
+     * @param  array<mixed>  $card
+     * @return array<mixed>
      */
     private function unflagged(array $card): array
     {
@@ -93,7 +93,7 @@ final readonly class VariantChoice
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     private function overrides(CardVariant $variant): array
     {

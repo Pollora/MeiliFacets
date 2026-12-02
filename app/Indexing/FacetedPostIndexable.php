@@ -16,6 +16,7 @@ use Modules\MeiliFacets\Indexing\WooCommerce\VariantDocuments;
 use Modules\MeiliFacets\Listing\VisibleProducts;
 use Modules\MeiliFacets\Search\EngineLimits;
 use Modules\MeiliFacets\Search\QueryPlan;
+use Modules\MeiliFacets\Support\NamedEntries;
 use Modules\MeiliFacets\Support\UniqueList;
 use Pollora\MeiliScout\Contracts\HasDependentDocuments;
 use Pollora\MeiliScout\Indexables\PostIndexable;
@@ -57,7 +58,7 @@ final class FacetedPostIndexable extends PostIndexable implements HasDependentDo
      */
     public function getIndexSettings(): array
     {
-        $settings = parent::getIndexSettings();
+        $settings = NamedEntries::of(parent::getIndexSettings());
 
         $settings = $this->mergeInto(
             $settings,
@@ -145,7 +146,7 @@ final class FacetedPostIndexable extends PostIndexable implements HasDependentDo
 
     /**
      * @param  array<mixed>  $faceting
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     private function facetingSettings(array $faceting): array
     {

@@ -12,9 +12,9 @@ use Modules\MeiliFacets\Enums\VariantField;
  * One way a product is sold — a size, a colour — inside the product's card.
  *
  * @phpstan-type StoredVariant array{
- *     facets: array<string, list<string>>,
+ *     facets: array<array-key, list<string>>,
  *     price: float,
- *     fields: array<string, mixed>,
+ *     fields: array<mixed>,
  *     in_stock: bool,
  *     on_sale: bool,
  * }
@@ -24,8 +24,8 @@ use Modules\MeiliFacets\Enums\VariantField;
 final readonly class CardVariant
 {
     /**
-     * @param  array<string, list<string>>  $facets  taxonomy to the term slugs this variant carries
-     * @param  array<string, mixed>  $fields  card fields shown instead of the product's when this variant is chosen
+     * @param  array<array-key, list<string>>  $facets  taxonomy to the term slugs this variant carries; PHP makes an all-digit name an integer
+     * @param  array<mixed>  $fields  card fields shown instead of the product's when this variant is chosen
      *
      * @throws InvalidArgumentException
      */
@@ -112,7 +112,7 @@ final readonly class CardVariant
     }
 
     /**
-     * @return array<string, list<string>>
+     * @return array<array-key, list<string>>
      */
     private static function facetsOf(mixed $stored): array
     {
@@ -132,7 +132,7 @@ final readonly class CardVariant
     }
 
     /**
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     private static function fieldsOf(mixed $stored): array
     {

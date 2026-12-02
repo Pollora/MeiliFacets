@@ -7,6 +7,7 @@ namespace Modules\MeiliFacets\Listing;
 use Automattic\WooCommerce\Internal\ProductAttributesLookup\Filterer;
 use Automattic\WooCommerce\Internal\ProductAttributesLookup\LookupDataStore;
 use Throwable;
+use wpdb;
 
 final class VariationTaxonomies
 {
@@ -26,7 +27,7 @@ final class VariationTaxonomies
      */
     private function read(): array
     {
-        $attributes = array_values(wc_get_attribute_taxonomy_names());
+        $attributes = array_values(array_filter(wc_get_attribute_taxonomy_names(), is_string(...)));
 
         try {
             return $this->isLookupTableInUse()
@@ -54,10 +55,16 @@ final class VariationTaxonomies
     {
         global $wpdb;
 
+        if (! $wpdb instanceof wpdb) {
+            throw LookupTableUnreadable::withoutDatabase();
+        }
+
         $table = $this->lookupTable()->get_lookup_table_name();
 
         // %i is WordPress's placeholder for an identifier (6.2+): the table name is quoted, not interpolated.
-        return $wpdb->get_col($wpdb->prepare('SELECT DISTINCT taxonomy FROM %i WHERE is_variation_attribute = 1', $table));
+        $marked = $wpdb->get_col($wpdb->prepare('SELECT DISTINCT taxonomy FROM %i WHERE is_variation_attribute = 1', $table));
+
+        return array_values(array_filter($marked, is_string(...)));
     }
 
     private function lookupTable(): LookupDataStore

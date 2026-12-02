@@ -10,19 +10,23 @@ use Illuminate\Support\Arr;
 final readonly class FakeRequest
 {
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>|string|null  $query
+     * @param  array<mixed>|string|null  $queryString
      */
-    public function __construct(private array $query = [], private string $queryString = '') {}
+    public function __construct(private array|string|null $query = [], private array|string|null $queryString = '') {}
 
     /**
-     * @return array<string, mixed>
+     * @return array<mixed>|string|null
      */
-    public function query(): array
+    public function query(): array|string|null
     {
         return $this->query;
     }
 
-    public function server(string $key): ?string
+    /**
+     * @return array<mixed>|string|null
+     */
+    public function server(string $key): array|string|null
     {
         return Arr::get(['QUERY_STRING' => $this->queryString], $key);
     }

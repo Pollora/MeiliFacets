@@ -16,7 +16,7 @@ final readonly class ItemList
     private const int FLAGS = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE;
 
     /**
-     * @param  list<array<string, mixed>>  $cards
+     * @param  list<array<mixed>>  $cards
      */
     public function __construct(private array $cards, private int $offset = 0) {}
 
@@ -62,7 +62,7 @@ final readonly class ItemList
     }
 
     /**
-     * @param  array<string, mixed>  $card
+     * @param  array<mixed>  $card
      */
     private function read(array $card, CardField $field): string
     {

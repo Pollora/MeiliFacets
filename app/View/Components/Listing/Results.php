@@ -15,7 +15,7 @@ use Modules\MeiliFacets\View\Components\ListingComponent;
 
 final class Results extends ListingComponent
 {
-    /** @var list<array<string, mixed>> */
+    /** @var list<array<mixed>> */
     public array $cards;
 
     /** Null on a page search engines are told to skip: nothing structured to publish. */

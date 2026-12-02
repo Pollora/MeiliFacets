@@ -34,7 +34,7 @@ final readonly class SortQuery implements FilterQuery
     }
 
     /**
-     * @param  array<string, array<string, int>>  $distribution  field to value to count, off the main search
+     * @param  array<array<int>>  $distribution  field to value to count, off the main search
      * @return array<string, int> sort key to the hits it would keep
      */
     public function matchesIn(array $distribution): array

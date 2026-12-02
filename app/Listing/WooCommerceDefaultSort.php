@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\MeiliFacets\Listing;
 
 use Modules\MeiliFacets\Enums\CatalogOrder;
+use Modules\MeiliFacets\Support\Scalar;
 
 final class WooCommerceDefaultSort
 {
@@ -25,6 +26,8 @@ final class WooCommerceDefaultSort
     {
         $saved = get_option(self::SETTING, CatalogOrder::MenuOrder->value);
 
-        return CatalogOrderSetting::of((string) apply_filters(self::SETTING, $saved));
+        $setting = Scalar::asString(apply_filters(self::SETTING, $saved), CatalogOrder::MenuOrder->value);
+
+        return CatalogOrderSetting::of($setting);
     }
 }

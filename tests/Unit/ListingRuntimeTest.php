@@ -142,7 +142,7 @@ final class ListingRuntimeTest extends TestCase
     #[PreserveGlobalState(false)]
     public function it_describes_a_listing_for_the_browser_client(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+        $GLOBALS['wp'] = new \WP(['s']);
         WordPress::$queryString = 's=shoes&f_product_brand=acme';
         WordPress::fake('has_action', false);
         WordPress::fake('get_pagenum_link', static fn (int $page): string => 'https://example.test/shop/'.($page === PHP_INT_MAX ? 'page/'.PHP_INT_MAX.'/' : ''));
@@ -185,7 +185,7 @@ final class ListingRuntimeTest extends TestCase
     #[PreserveGlobalState(false)]
     public function it_describes_the_page_metadata_only_for_the_listing_the_page_paginates(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => []];
+        $GLOBALS['wp'] = new \WP([]);
         WordPress::fake('has_action', false);
         WordPress::fake('get_pagenum_link', 'https://example.test/shop/');
         $page = new ListingPage;

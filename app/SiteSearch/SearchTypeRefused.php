@@ -24,6 +24,11 @@ final class SearchTypeRefused extends LogicException
         return new self("Post type \"{$postType}\" is not registered: WordPress has no labels, archive or taxonomies for it.");
     }
 
+    public static function unlabelled(string $postType, string $label): self
+    {
+        return new self("Post type \"{$postType}\" has no \"{$label}\" label that is a string: check its post_type_labels_{$postType} filters.");
+    }
+
     /**
      * @param  list<string>  $accepted
      */

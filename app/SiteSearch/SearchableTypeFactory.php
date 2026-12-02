@@ -14,6 +14,10 @@ final readonly class SearchableTypeFactory
 {
     public const string CARD = 'meilifacets::search.card';
 
+    private const string NAME_LABEL = 'name';
+
+    private const string ALL_ITEMS_LABEL = 'all_items';
+
     public function __construct(private AttributesToSearchOn $searchOn) {}
 
     /**
@@ -34,12 +38,12 @@ final readonly class SearchableTypeFactory
      */
     public function make(string $postType, array $baseFilter, array $wantedFields): SearchableType
     {
-        $labels = $this->registered($postType)->labels;
+        $object = $this->registered($postType);
 
         return new SearchableType(
             postType: $postType,
-            heading: $labels->name,
-            seeAllLabel: $labels->all_items,
+            heading: $this->label($postType, $object, self::NAME_LABEL),
+            seeAllLabel: $this->label($postType, $object, self::ALL_ITEMS_LABEL),
             baseFilter: $baseFilter,
             searchOn: $this->searchOn->among($wantedFields),
             card: self::CARD,
@@ -68,6 +72,13 @@ final readonly class SearchableTypeFactory
         }
 
         return $object;
+    }
+
+    private function label(string $postType, WP_Post_Type $type, string $key): string
+    {
+        $label = get_object_vars($type->labels)[$key] ?? null;
+
+        return is_string($label) ? $label : throw SearchTypeRefused::unlabelled($postType, $key);
     }
 
     private function archiveOf(string $postType): ?string

@@ -287,6 +287,14 @@ final class SiteSearchAndSeoTest extends TestCase
         $this->assertNull(new YoastCanonicals()->byPage());
     }
 
+    #[Test]
+    public function it_pages_no_canonical_the_model_gives_no_permalink_for(): void
+    {
+        $this->fakeCanonical(canonical: '/page/2/', permalink: null, page: 2);
+
+        $this->assertNull(new YoastCanonicals()->byPage());
+    }
+
     private function factory(): SearchableTypeFactory
     {
         return new SearchableTypeFactory($this->searchOn());
@@ -317,7 +325,7 @@ final class SiteSearchAndSeoTest extends TestCase
         }]]);
     }
 
-    private function fakeCanonical(string $canonical, string $custom = '', string $permalink = '', int $page = 1): void
+    private function fakeCanonical(string $canonical, string $custom = '', ?string $permalink = '', int $page = 1): void
     {
         WordPress::bootYoast();
         $indexable = new Indexable;
@@ -331,7 +339,7 @@ final class SiteSearchAndSeoTest extends TestCase
                 return $this->page;
             }
 
-            public function get_paginated_url(string $url, int $page): string
+            public function get_paginated_url(string $url, string $page): string
             {
                 return rtrim($url, '/')."/page/{$page}/";
             }
@@ -339,7 +347,7 @@ final class SiteSearchAndSeoTest extends TestCase
         WordPress::fake('YoastSEO', (object) [
             'meta' => new readonly class($canonical, $permalink, $indexable)
             {
-                public function __construct(private string $canonical, private string $permalink, private Indexable $indexable) {}
+                public function __construct(private string $canonical, private ?string $permalink, private Indexable $indexable) {}
 
                 public function for_current_page(): \stdClass
                 {

@@ -89,7 +89,7 @@ final readonly class VariantDocuments
 
     /**
      * @param  array<string, mixed>  $document
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     private function arrayAt(array $document, DocumentField $field): array
     {

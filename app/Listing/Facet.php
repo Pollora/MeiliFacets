@@ -74,8 +74,8 @@ readonly class Facet implements Placeable
      * Which of the values the engine returned this facet may show. A facet shows
      * them all unless it says otherwise.
      *
-     * @param  array<string, int>  $distribution
-     * @return array<string, int>
+     * @param  array<array-key, int>  $distribution
+     * @return array<array-key, int>
      */
     public function within(array $distribution, TermScope $scope): array
     {

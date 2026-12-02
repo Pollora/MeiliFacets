@@ -60,7 +60,7 @@ final readonly class PriceFilter implements Placeable
     }
 
     /**
-     * @param  array<string, array<string, float>>  $stats
+     * @param  array<array<float>>  $stats
      */
     public function boundsFrom(array $stats): Range
     {

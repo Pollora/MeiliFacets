@@ -67,7 +67,7 @@ function describing(?ListingPage $page = null): ListingDescription
 beforeEach(function (): void {
     WordPress::boot();
     WordPress::bootWooCommerce();
-    $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+    $GLOBALS['wp'] = new \WP(['s']);
     WordPress::$queryString = 's=shoes&f_product_brand=acme&orderby=date';
     WordPress::fake('has_action', false);
     WordPress::fake('get_pagenum_link', static fn (int $page): string => 'https://example.test/shop/'.($page === PHP_INT_MAX ? 'page/'.PHP_INT_MAX.'/' : ''));

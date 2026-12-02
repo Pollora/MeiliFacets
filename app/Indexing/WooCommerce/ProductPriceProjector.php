@@ -6,7 +6,6 @@ namespace Modules\MeiliFacets\Indexing\WooCommerce;
 
 use Modules\MeiliFacets\Enums\PriceField;
 use Modules\MeiliFacets\Enums\ProductMeta;
-use Modules\MeiliFacets\Enums\VariationPrices;
 use Modules\MeiliFacets\Support\WooCommerce;
 use WC_Product;
 use WC_Product_Grouped;
@@ -60,9 +59,9 @@ final readonly class ProductPriceProjector
      */
     private function variationRange(WC_Product_Variable $product): ?array
     {
-        $prices = $product->get_variation_prices(for_display: true)[VariationPrices::Active->value];
+        $prices = array_values(ActiveVariationPrices::of($product));
 
-        return $prices === [] ? null : [(float) current($prices), (float) end($prices)];
+        return $prices === [] ? null : [$prices[0], $prices[count($prices) - 1]];
     }
 
     /**

@@ -189,7 +189,7 @@ final class SupportRuntimeTest extends TestCase
     #[Test]
     public function it_reads_the_declared_query_vars_before_wordpress_initialised(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s', 'p']];
+        $GLOBALS['wp'] = new \WP(['s', 'p']);
 
         $this->assertSame(['s', 'p'], new ReservedParameters()->wordPress());
     }
@@ -197,7 +197,7 @@ final class SupportRuntimeTest extends TestCase
     #[Test]
     public function it_applies_the_query_vars_filter_once_initialised_and_remembers_the_answer(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+        $GLOBALS['wp'] = new \WP(['s']);
         WordPress::fake('did_action', static fn (string $hook): int => $hook === 'init' ? 1 : 0);
         WordPress::fake('apply_filters', static fn (string $hook, array $vars): array => [...$vars, 's', 'product_cat']);
         $reserved = new ReservedParameters;
@@ -211,7 +211,7 @@ final class SupportRuntimeTest extends TestCase
     #[Test]
     public function it_does_not_filter_the_query_vars_again_once_the_request_was_parsed(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+        $GLOBALS['wp'] = new \WP(['s']);
         WordPress::fake('did_action', 1);
         WordPress::fake('apply_filters', static fn (): array => ['never']);
 
@@ -242,7 +242,7 @@ final class SupportRuntimeTest extends TestCase
 
     private function permalinks(bool $on): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+        $GLOBALS['wp'] = new \WP(['s']);
         $GLOBALS['wp_rewrite'] = new readonly class($on)
         {
             public function __construct(private bool $on) {}

@@ -7,6 +7,7 @@ namespace Modules\MeiliFacets\View;
 use Closure;
 use Modules\MeiliFacets\Enums\ScriptModule;
 use Modules\MeiliFacets\Search\BrowserConnection;
+use Modules\MeiliFacets\Support\Scalar;
 use Pollora\Attributes\Filter;
 
 /**
@@ -93,8 +94,8 @@ final class ClientScript
     }
 
     /**
-     * @param  array<string, mixed>  $data
-     * @return array<string, mixed>
+     * @param  array<mixed>  $data
+     * @return array<mixed>
      */
     private function data(ScriptModule $module, array $data): array
     {
@@ -111,6 +112,8 @@ final class ClientScript
 
     private function fetchPriority(ScriptModule $module): string
     {
-        return (string) apply_filters(self::PRIORITY_FILTER, self::DEFAULT_PRIORITY, $module->value);
+        $priority = apply_filters(self::PRIORITY_FILTER, self::DEFAULT_PRIORITY, $module->value);
+
+        return Scalar::asString($priority, self::DEFAULT_PRIORITY);
     }
 }

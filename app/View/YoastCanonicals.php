@@ -35,7 +35,11 @@ final readonly class YoastCanonicals
             return ['first' => $printed, 'paged' => $printed];
         }
 
-        $permalink = (string) $meta->permalink;
+        $permalink = $meta->permalink;
+
+        if (! is_string($permalink)) {
+            return null;
+        }
 
         // A `wpseo_canonical` filter may have printed something the model cannot tell.
         if ($this->canonicalOf($permalink, $this->servedPage()) !== $printed) {
@@ -58,12 +62,12 @@ final readonly class YoastCanonicals
             return $permalink;
         }
 
-        return urldecode(YoastSEO()->helpers->pagination->get_paginated_url($permalink, $page));
+        return urldecode(YoastSEO()->helpers->pagination->get_paginated_url($permalink, (string) $page));
     }
 
     private function pagedPattern(string $permalink): string
     {
-        $page = YoastSEO()->helpers->pagination->get_paginated_url($permalink, self::PAGE_SENTINEL);
+        $page = YoastSEO()->helpers->pagination->get_paginated_url($permalink, (string) self::PAGE_SENTINEL);
 
         return str_replace((string) self::PAGE_SENTINEL, PageMetadata::PAGE_PLACEHOLDER, urldecode($page));
     }

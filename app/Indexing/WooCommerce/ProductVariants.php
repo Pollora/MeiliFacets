@@ -9,7 +9,6 @@ use Modules\MeiliFacets\Contracts\TermHierarchy;
 use Modules\MeiliFacets\Contracts\VariantFields;
 use Modules\MeiliFacets\Enums\CardField;
 use Modules\MeiliFacets\Enums\TermField;
-use Modules\MeiliFacets\Enums\VariationPrices;
 use Modules\MeiliFacets\Indexing\ImageFields;
 use Modules\MeiliFacets\Listing\CardVariant;
 use Modules\MeiliFacets\Support\WooCommerce;
@@ -56,7 +55,7 @@ final readonly class ProductVariants
      */
     private function variants(WC_Product_Variable $product): array
     {
-        $prices = $product->get_variation_prices(for_display: true)[VariationPrices::Active->value];
+        $prices = ActiveVariationPrices::of($product);
         $variations = $product->get_available_variations(self::AS_OBJECTS);
         $this->primeOwnImages($variations);
 
@@ -66,7 +65,7 @@ final readonly class ProductVariants
             $price = $prices[$variation->get_id()] ?? null;
 
             if ($price !== null) {
-                $variants[] = $this->variant($variation, (float) $price)->toArray();
+                $variants[] = $this->variant($variation, $price)->toArray();
             }
         }
 
@@ -94,7 +93,7 @@ final readonly class ProductVariants
         $facets = [];
 
         foreach ($variation->get_attributes() as $taxonomy => $slug) {
-            if ($slug !== '' && taxonomy_is_product_attribute($taxonomy)) {
+            if (is_string($taxonomy) && is_string($slug) && $slug !== '' && taxonomy_is_product_attribute($taxonomy)) {
                 $facets[$taxonomy] = [$slug, ...$this->ancestorSlugsOf($slug, $taxonomy)];
             }
         }

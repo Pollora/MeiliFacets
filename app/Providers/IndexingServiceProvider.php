@@ -28,6 +28,7 @@ use Modules\MeiliFacets\Indexing\WooCommerce\WooCommerceCardProjector;
 use Modules\MeiliFacets\Indexing\WooCommerce\WooCommerceIndexAttributes;
 use Modules\MeiliFacets\Indexing\WooCommerce\WooCommerceProductFields;
 use Modules\MeiliFacets\Indexing\WordPressTermHierarchy;
+use Modules\MeiliFacets\Support\Scalar;
 use Modules\MeiliFacets\Support\WooCommerce;
 
 /** What the document carries, and who contributes to it. */
@@ -83,6 +84,8 @@ final class IndexingServiceProvider extends ServiceProvider
 
     private function defaultCard(string $defaultImageSize): DefaultCardProjector
     {
-        return new DefaultCardProjector((string) config('meilifacets.card.image_size', $defaultImageSize));
+        $imageSize = Scalar::asString(config('meilifacets.card.image_size'), $defaultImageSize);
+
+        return new DefaultCardProjector($imageSize);
     }
 }

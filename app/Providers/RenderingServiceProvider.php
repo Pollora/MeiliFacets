@@ -12,6 +12,7 @@ use Modules\MeiliFacets\Http\CurrentListing;
 use Modules\MeiliFacets\Http\ListingPage;
 use Modules\MeiliFacets\Http\ServiceUnavailable;
 use Modules\MeiliFacets\Http\ServiceUnavailableHeaders;
+use Modules\MeiliFacets\Support\Scalar;
 use Modules\MeiliFacets\Support\SiteLocale;
 use Modules\MeiliFacets\Support\YoastSeo;
 use Modules\MeiliFacets\View\CardSettings;
@@ -35,7 +36,7 @@ final class RenderingServiceProvider extends ServiceProvider
             ? $this->app->make(YoastPageMetadata::class)
             : $this->app->make(WordPressPageMetadata::class));
         $this->app->bind(CardSettings::class, fn (): CardSettings => new CardSettings(
-            (int) config('meilifacets.card.eager', CardSettings::DEFAULT_EAGER)
+            Scalar::asInt(config('meilifacets.card.eager'), CardSettings::DEFAULT_EAGER)
         ));
     }
 

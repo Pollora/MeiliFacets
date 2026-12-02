@@ -20,8 +20,8 @@ final readonly class FacetValues
     ) {}
 
     /**
-     * @param  array<string, int>  $distribution  slug to count
-     * @param  array<string, int>|null  $unfiltered  slug to count before any visitor filter, null when nothing narrowed the listing
+     * @param  array<array-key, int>  $distribution  slug to count
+     * @param  array<array-key, int>|null  $unfiltered  slug to count before any visitor filter, null when nothing narrowed the listing
      * @return list<FacetValue>
      */
     public function of(Facet $facet, array $distribution, ListingState $state, ?array $unfiltered = null): array
@@ -46,8 +46,8 @@ final readonly class FacetValues
     }
 
     /**
-     * @param  array<string, int>  $distribution
-     * @return array<string, int>
+     * @param  array<array-key, int>  $distribution
+     * @return array<array-key, int>
      */
     private function inScope(Facet $facet, array $distribution): array
     {
@@ -55,8 +55,8 @@ final readonly class FacetValues
     }
 
     /**
-     * @param  array<string, int>  $offered
-     * @param  array<string, int>  $counts
+     * @param  array<array-key, int>  $offered
+     * @param  array<array-key, int>  $counts
      * @return list<string>
      */
     private function shown(Facet $facet, array $offered, array $counts, ListingState $state): array
@@ -93,8 +93,8 @@ final readonly class FacetValues
     }
 
     /**
-     * @param  array<string, int>  $distribution
-     * @return array<string, int>
+     * @param  array<array-key, int>  $distribution
+     * @return array<array-key, int>
      */
     private function browsable(Facet $facet, array $distribution): array
     {

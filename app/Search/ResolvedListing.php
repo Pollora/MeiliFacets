@@ -30,7 +30,7 @@ final class ResolvedListing
 {
     private ?ListingResults $results = null;
 
-    /** @var list<array<string, mixed>>|null */
+    /** @var list<array<mixed>>|null */
     private ?array $cards = null;
 
     private ?Pagination $pages = null;
@@ -84,7 +84,7 @@ final class ResolvedListing
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<array<mixed>>
      */
     public function cards(): array
     {
@@ -94,7 +94,7 @@ final class ResolvedListing
     /**
      * The cards before any variant is chosen: what a product is, whatever the filters point to.
      *
-     * @return list<array<string, mixed>>
+     * @return list<array<mixed>>
      */
     public function projectedCards(): array
     {
@@ -102,7 +102,7 @@ final class ResolvedListing
     }
 
     /**
-     * @return list<array<string, mixed>>
+     * @return list<array<mixed>>
      */
     private function shownCards(): array
     {
@@ -132,7 +132,7 @@ final class ResolvedListing
     /**
      * Raw engine statistics. Which fields mean what is the filter's business.
      *
-     * @return array<string, array<string, float>>
+     * @return array<array<float>>
      */
     public function facetStats(): array
     {

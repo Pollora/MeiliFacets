@@ -27,7 +27,7 @@ final readonly class StateReader
     public function __construct(private UrlParameters $parameters) {}
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     public function read(Listing $listing, array $query): ListingState
     {
@@ -41,7 +41,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function term(Listing $listing, array $query): string
     {
@@ -65,7 +65,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function price(Listing $listing, array $query): Range
     {
@@ -80,7 +80,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      * @return Selection
      */
     private function facets(Listing $listing, array $query): array
@@ -121,7 +121,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function sort(Listing $listing, array $query): ?string
     {
@@ -131,7 +131,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function text(array $query, QueryParameter $parameter): string
     {
@@ -143,7 +143,7 @@ final readonly class StateReader
     /**
      * `1e400` is numeric, casts to `INF`, and `INF` is neither a price nor a filter.
      *
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function bound(array $query, QueryParameter $parameter): ?float
     {
@@ -159,7 +159,7 @@ final readonly class StateReader
     }
 
     /**
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     private function page(array $query): int
     {
