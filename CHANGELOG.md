@@ -15,6 +15,16 @@ What to change in a project when moving from one version to the next is in
   a term that is not an array in a document being indexed, a name that is not a string in
   `meilifacets.displayed_attributes`, in MeiliScout's indexed post types or in its attribute lists, a part of an
   engine answer, and a negative number of hits per page (read as 0).
+- More values of the wrong type are replaced or left out. A configuration key (`meilifacets.engine.reachable_hits`,
+  `meilifacets.engine.max_facet_values`, `meilifacets.card.eager`, `meilifacets.card.image_size`,
+  `meilifacets.browser.url`, `meilifacets.browser.key`) or a filter (`loop_shop_per_page`, `excerpt_length`,
+  `woocommerce_default_catalog_orderby`, the script fetch priority) that hands over `null`, an array or an object now
+  reads as the default; scalars are cast as before. A variation price that is no number is no price (an empty one read
+  as 0). A variation attribute slug, a query var or an attribute taxonomy name that is not a string is skipped; a
+  `query_vars` filter answering no list leaves the declared ones; a global `$wp` or `$wpdb` that is not a `WP` or a
+  `wpdb` is not read (every attribute taxonomy is then listed, and the failure reported). An engine answer that is not
+  an array counts as missing. A post type without a `name` or `all_items` label that is a string throws
+  `SearchTypeRefused`. A Yoast SEO permalink that is not a string prints no paginated canonical.
 
 ### Security
 

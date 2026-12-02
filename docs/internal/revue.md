@@ -11544,6 +11544,24 @@ stubs, donc une dépendance de développement à décider.
 Observé : PHPStan 0 erreur au niveau 9 sans baseline, 1039 tests Pest verts. La suite `Feature`
 (application hôte) et le navigateur n'ont pas été lancés.
 
+### R-254 · 🟡 · **fermé le 2026-12-02** · ouvert le 2026-12-02 — le niveau 10 de PHPStan restait à faire (`R-253`)
+
+Niveau 10 atteint, baseline vide. Ce que l'hôte fournit (helpers Laravel, `module_path()`, quelques
+classes de Laravel, Symfony, Yoast SEO et des classes internes de WooCommerce) est déclaré dans
+`phpstan.stubs.php`, lu par `scanFiles` et jamais chargé ; chaque signature cite sa source. La liste
+`ignoreErrors` de `phpstan.neon` disparaît. Ce qui reste réellement `mixed` est lu avant d'être typé.
+
+Les docblocks qui promettaient des clés textuelles sur des cartes, des variantes, des distributions et
+la query de la requête sont corrigés : PHP fait un entier d'un nom tout en chiffres, et ces entrées
+sont conservées.
+
+Reste hors analyse : `app/Providers/MeiliFacetsServiceProvider.php`, exclu comme avant.
+
+Observé : PHPStan 0 erreur au niveau 10 (120 avant), tests unitaires Pest verts. La suite `Feature`
+(application hôte), un WordPress réel et le navigateur n'ont pas été lancés.
+
+---
+
 ## 10. Questions ouvertes
 
 Rangées de la plus structurante à la plus locale. Une réponse ici ferme ou réoriente les constats
