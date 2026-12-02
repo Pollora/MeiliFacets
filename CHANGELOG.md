@@ -16,6 +16,15 @@ What to change in a project when moving from one version to the next is in
   `meilifacets.displayed_attributes`, in MeiliScout's indexed post types or in its attribute lists, a part of an
   engine answer, and a negative number of hits per page (read as 0).
 
+### Security
+
+- The browser no longer writes a card's price as raw HTML (issue #41). It rebuilds it from an allow list: the
+  elements `span`, `bdi`, `del`, `ins` and `small`, with their `class`, `translate` and `aria-hidden`. Any other
+  element gives way to the words it holds, and a `script`, `style`, `template`, `iframe`, `object`, `noscript`,
+  `textarea`, `svg` or `math` goes with its content. A link, an image or another attribute that a price suffix or a
+  plugin puts in a price is gone from the cards the browser writes. The server's first render is unchanged. Publish
+  the assets again.
+
 ## [0.6.0](https://github.com/Pollora/MeiliFacets/releases/tag/0.6.0) - 2026-11-24
 
 Tenth beta. A shop can sort by popularity or average rating by default, the boxes ticked and not yet applied survive a page turn in `submit` mode, a single-selection facet keeps its other values, and the filters no longer hide behind buttons that open nothing when the client does not start. Run `wp meiliscout index` again, publish the assets, and read [docs/upgrading.md](docs/upgrading.md).

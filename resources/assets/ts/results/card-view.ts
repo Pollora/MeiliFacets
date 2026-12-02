@@ -1,5 +1,6 @@
 import { CardFieldValue } from './card-field-value.ts'
 import { CardBinding } from './card-binding.ts'
+import { PriceMarkup } from './price-markup.ts'
 import { ID_FIELD, VariantChoice } from './variant-choice.ts'
 
 import type { Contract } from '../shared/contract.ts'
@@ -44,7 +45,7 @@ export class CardView {
         if (markup === '') {
             node?.remove()
         } else if (node !== null) {
-            node.innerHTML = markup
+            node.replaceChildren(...new PriceMarkup(node.ownerDocument).nodesOf(markup))
         }
     }
 }
