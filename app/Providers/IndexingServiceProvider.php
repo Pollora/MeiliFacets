@@ -84,7 +84,7 @@ final class IndexingServiceProvider extends ServiceProvider
 
     private function defaultCard(string $defaultImageSize): DefaultCardProjector
     {
-        $imageSize = Scalar::asString(config('meilifacets.card.image_size'), $defaultImageSize);
+        $imageSize = Scalar::asString(config('meilifacets.card.image_size', $defaultImageSize), $defaultImageSize);
 
         return new DefaultCardProjector($imageSize);
     }

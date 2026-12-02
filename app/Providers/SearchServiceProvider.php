@@ -26,8 +26,8 @@ final class SearchServiceProvider extends ServiceProvider
         $this->app->scoped(SearchEngine::class, $this->engine(...));
         $this->app->scoped(BrowserConnection::class, $this->browser(...));
         $this->app->scoped(EngineLimits::class, fn (): EngineLimits => new EngineLimits(
-            Scalar::asInt(config('meilifacets.engine.reachable_hits'), EngineLimits::DEFAULT_REACHABLE_HITS),
-            Scalar::asInt(config('meilifacets.engine.max_facet_values'), EngineLimits::DEFAULT_MAX_FACET_VALUES),
+            Scalar::asInt(config('meilifacets.engine.reachable_hits', EngineLimits::DEFAULT_REACHABLE_HITS), EngineLimits::DEFAULT_REACHABLE_HITS),
+            Scalar::asInt(config('meilifacets.engine.max_facet_values', EngineLimits::DEFAULT_MAX_FACET_VALUES), EngineLimits::DEFAULT_MAX_FACET_VALUES),
         ));
     }
 
@@ -44,8 +44,8 @@ final class SearchServiceProvider extends ServiceProvider
     private function browser(): BrowserConnection
     {
         return lazy(BrowserConnection::class, fn (): array => [
-            Scalar::asString(config('meilifacets.browser.url'), ''),
-            Scalar::asString(config('meilifacets.browser.key'), ''),
+            Scalar::asString(config('meilifacets.browser.url', ''), ''),
+            Scalar::asString(config('meilifacets.browser.key', ''), ''),
             $this->searchedIndex(),
         ]);
     }

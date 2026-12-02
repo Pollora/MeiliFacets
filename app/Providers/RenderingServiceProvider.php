@@ -36,7 +36,7 @@ final class RenderingServiceProvider extends ServiceProvider
             ? $this->app->make(YoastPageMetadata::class)
             : $this->app->make(WordPressPageMetadata::class));
         $this->app->bind(CardSettings::class, fn (): CardSettings => new CardSettings(
-            Scalar::asInt(config('meilifacets.card.eager'), CardSettings::DEFAULT_EAGER)
+            Scalar::asInt(config('meilifacets.card.eager', CardSettings::DEFAULT_EAGER), CardSettings::DEFAULT_EAGER)
         ));
     }
 
