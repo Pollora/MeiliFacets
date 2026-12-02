@@ -9,6 +9,13 @@ What to change in a project when moving from one version to the next is in
 
 ## [Unreleased]
 
+### Changed
+
+- A value of the wrong type coming from outside is left out instead of raising a `TypeError` or being passed on:
+  a term that is not an array in a document being indexed, a name that is not a string in
+  `meilifacets.displayed_attributes`, in MeiliScout's indexed post types or in its attribute lists, a part of an
+  engine answer, and a negative number of hits per page (read as 0).
+
 ### Security
 
 - The browser no longer writes a card's price as raw HTML (issue #41). It rebuilds it from an allow list: the
@@ -17,13 +24,6 @@ What to change in a project when moving from one version to the next is in
   `textarea`, `svg` or `math` goes with its content. A link, an image or another attribute that a price suffix or a
   plugin puts in a price is gone from the cards the browser writes. The server's first render is unchanged. Publish
   the assets again.
-
-### Changed
-
-- A value of the wrong type coming from outside is left out instead of raising a `TypeError` or being passed on:
-  a term that is not an array in a document being indexed, a name that is not a string in
-  `meilifacets.displayed_attributes`, in MeiliScout's indexed post types or in its attribute lists, a part of an
-  engine answer, and a negative number of hits per page (read as 0).
 
 ## [0.6.0](https://github.com/Pollora/MeiliFacets/releases/tag/0.6.0) - 2026-11-24
 

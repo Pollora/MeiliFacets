@@ -478,8 +478,8 @@ in an excerpt is shown, never parsed.
 The server prints the price as the index holds it. The browser rebuilds it from an allow list: `span`, `bdi`, `del`,
 `ins` and `small`, with their `class`, `translate` and `aria-hidden`. Any other element gives way to the words it
 holds, and a `script`, `style`, `template`, `iframe`, `object`, `noscript`, `textarea`, `svg` or `math` goes with its
-content. A price filter that adds a link, an image, a `style` or a `data-*` attribute therefore shows on the first
-render only.
+content. A link, an image, a `style` or a `data-*` attribute added to the price by a plugin hooked on
+`woocommerce_get_price_html`, or by the price display suffix, therefore shows on the first render only.
 
 **The document `ID` is added to the bound card as `id`.** The module adds it to every card it binds, on the server
 and in the browser, from the document's primary key. It replaces an `id` your projector would write, so a projector
