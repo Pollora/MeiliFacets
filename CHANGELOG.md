@@ -9,6 +9,15 @@ What to change in a project when moving from one version to the next is in
 
 ## [Unreleased]
 
+### Security
+
+- The browser no longer writes a card's price as raw HTML (issue #41). It rebuilds it from an allow list: the
+  elements `span`, `bdi`, `del`, `ins` and `small`, with their `class`, `translate` and `aria-hidden`. Any other
+  element gives way to the words it holds, and a `script`, `style`, `template`, `iframe`, `object`, `noscript`,
+  `textarea`, `svg` or `math` goes with its content. A link, an image or another attribute that a price suffix or a
+  plugin puts in a price is gone from the cards the browser writes. The server's first render is unchanged. Publish
+  the assets again.
+
 ### Changed
 
 - A value of the wrong type coming from outside is left out instead of raising a `TypeError` or being passed on:

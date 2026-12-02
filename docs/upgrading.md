@@ -8,6 +8,11 @@ changes is in the [changelog](../CHANGELOG.md).
 
 ## Unreleased
 
+- **Run `php artisan module:publish MeiliFacets`, then clear the page cache.** The browser script changed.
+- **A price that carries more than WooCommerce's own markup** (a link or an image in the price display suffix, a
+  plugin adding `style` or `data-*` to the price) loses it in the cards the browser writes. See
+  [The card rules](customising/card.md#rules).
+
 ## 0.6.0
 
 - **Require `pollora/meilifacets:^0.6`**: `composer require pollora/meilifacets:^0.6 -W`. Below 1.0, `^0.5` does not

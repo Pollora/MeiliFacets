@@ -413,7 +413,9 @@ mentir au navigateur sur la taille provoque exactement le décalage qu'on veut �
 **Le prix n'est filtré nulle part.** `CardBinding::price()` le passe tel quel à `CardFieldElement`, que la vue
 imprime sans échappement (`{{ $price }}`, un `Htmlable`) : ce que WooCommerce a formaté à l'indexation ressort tel quel dans la page. Le champ vient de
 `wc_price()`, donc du markup maison — mais rien ne le vérifie au rendu, et un projet qui projette
-un prix depuis une autre source injecterait ce qu'il veut. C'est R-26, ouvert.
+un prix depuis une autre source injecterait ce qu'il veut. C'est R-26, ouvert. Depuis le 2026-12-02 (proposition,
+issue #41), le **navigateur** reconstruit le prix sur liste blanche (`results/price-markup.ts`) ; le premier rendu
+serveur reste non filtré.
 
 **Les classes CSS du module sont en camelCase** (`meilifacetsCardImage`), pas en BEM kebab-case
 comme celles du thème du projet de test (`site-product-card`). Choix assumé du projet, appliqué à

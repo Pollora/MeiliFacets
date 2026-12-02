@@ -873,6 +873,19 @@ privilégié).
 seuil de refiltrage est écrit dans la décision « Markup du prix » (`decisions.md:42`). Reste à
 marquer `Q-11` répondue — c'est à Louis de le confirmer.
 
+**Au 2026-12-02** (issue #41, proposition **à valider** : elle amende la décision « Markup du prix » pour le
+navigateur seul, ligne de `decisions.md` non réécrite) : `PriceMarkup` (`results/price-markup.ts`) reconstruit le
+prix écrit par le client depuis un `<template>` inerte — `span`, `bdi`, `del`, `ins`, `small` ; `class`,
+`translate`, `aria-hidden` ; tout autre élément est remplacé par son contenu, `script`, `style`, `template`,
+`iframe`, `object`, `noscript`, `textarea`, `svg` et `math` disparaissent avec lui. **Observé** (`node --test`,
+happy-dom) : le balisage de `wc_price()`, de la promo, de la fourchette, du gratuit et de l'étiquette de taxe de
+WooCommerce 10.9.4 (fonctions de formatage exécutées hors WordPress, suffixe écrit à la main) ressort à
+l'identique ; onze cas échouent sans le correctif. **Non fait** : le premier rendu serveur
+(`CardBinding::price()`) imprime toujours le champ tel quel — la protection n'est donc que de la défense en
+profondeur ; ni navigateur réel ni suite Feature. *Coût* : un lien, une image, un `style` ou un `data-*` ajoutés au
+prix (suffixe, extension) disparaissent à la réécriture par le client, et diffèrent alors du premier rendu ; la
+liste est à revoir si WooCommerce change son balisage. Client à republier (`dist/`).
+
 ### R-27 · 🟡 · **fermé le 2026-09-25** · ouvert le 2026-09-06 — `searchableAttributes` reste à `["*"]`
 
 **Vérifié** sur l'index réel : `searchableAttributes: ["*"]`, `displayedAttributes: ["ID","card"]`.
