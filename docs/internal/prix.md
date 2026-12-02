@@ -515,8 +515,8 @@ pas seulement ses champs. À reprendre avec `D-f` et le mode « gestion par quan
 
 ## 6. Ce qui est déjà tranché et qu'il ne faut pas rouvrir sans le dire
 
-- le prix de la carte est du **HTML non filtré**, décidé et argumenté (`decisions.md`, « Carte produit », `R-26`,
-  `Q-11`) ;
+- le prix de la carte est du **HTML reconstruit sur liste blanche**, au serveur comme au navigateur (`decisions.md`,
+  « Markup du prix », `R-26`, `Q-11` ; renversé le 2026-12-02) ;
 - `displayedAttributes` est restreint à `ID` et `card` (`decisions.md`, « `displayedAttributes` ») — un filtre prix n'a pas
   besoin de le rouvrir, `price.min`/`price.max` sont filtrables sans être affichés ;
 - **une couture s'ouvre quand un projet en a besoin** (`CLAUDE.md` § 2). Les tranches de prix par

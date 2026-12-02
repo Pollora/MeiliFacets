@@ -40,7 +40,7 @@ whole sequence is in [Installation](docs/installation.md).
 
 | | |
 | --- | --- |
-| PHP | 8.4 or later |
+| PHP | 8.4 or later, with `ext-dom` |
 | Framework | Pollora 13.x from 13.35.3 (`pollora/framework` `>=13.35.3 <14`), on Laravel 13. Laravel modules (`nwidart/laravel-modules`) ship with Pollora |
 | Indexing | MeiliScout (`amphibee/meiliscout`), a WordPress plugin, 2.6.1 or later |
 | Engine | a Meilisearch server |

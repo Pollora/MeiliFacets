@@ -10,8 +10,8 @@ changes is in the [changelog](../CHANGELOG.md).
 
 - **Run `php artisan module:publish MeiliFacets`, then clear the page cache.** The browser script changed.
 - **A price that carries more than WooCommerce's own markup** (a link or an image in the price display suffix, a
-  plugin adding `style` or `data-*` to the price) loses it in the cards the browser writes. See
-  [The card rules](customising/card.md#rules).
+  plugin adding `style` or `data-*` to the price) loses it in every card, from the first render. Clearing the page cache
+  is enough, nothing to re-index. See [The card rules](customising/card.md#rules).
 
 ## 0.6.0
 

@@ -348,6 +348,9 @@ ci-dessus, et recassera à la prochaine version de WooCommerce ou au premier plu
 `woocommerce_get_price_html`. Cela contredisait aussi la décision du lot 3a : on laisse à
 WooCommerce toute la logique du prix, formatage compris.
 
+*Renversé le 2026-12-02* (`decisions.md`, « Markup du prix » ; `R-26`) : le prix est reconstruit sur liste blanche au
+serveur et au navigateur. Le tableau ci-dessus est ce que cette liste doit laisser passer.
+
 Le tableau ci-dessus reste utile à qui serait tenté de refiltrer : la liste devrait alors
 comporter `aria-hidden`, et être vérifiée sur les quatre types.
 
@@ -410,12 +413,11 @@ attributs sont alors omis plutôt que devinés, et le CLS revient jusqu'à la r�
 (`ddev wp meiliscout index --clear`). Le repli n'est pas une valeur par défaut arbitraire —
 mentir au navigateur sur la taille provoque exactement le décalage qu'on veut éviter.
 
-**Le prix n'est filtré nulle part.** `CardBinding::price()` le passe tel quel à `CardFieldElement`, que la vue
-imprime sans échappement (`{{ $price }}`, un `Htmlable`) : ce que WooCommerce a formaté à l'indexation ressort tel quel dans la page. Le champ vient de
-`wc_price()`, donc du markup maison — mais rien ne le vérifie au rendu, et un projet qui projette
-un prix depuis une autre source injecterait ce qu'il veut. C'est R-26, ouvert. Depuis le 2026-12-02 (proposition,
-issue #41), le **navigateur** reconstruit le prix sur liste blanche (`results/price-markup.ts`) ; le premier rendu
-serveur reste non filtré.
+**Le prix est le seul champ écrit en HTML.** La vue l'imprime sans échappement (`{{ $price }}`, un `Htmlable`) :
+`CardBinding::price()` le reconstruit donc sur liste blanche (`View\PriceMarkup`), comme le navigateur
+(`results/price-markup.ts`). Un élément ajouté à l'une des deux listes s'ajoute à l'autre, avec son cas dans
+`tests/price-markup-cases.json`. La liste ne doit contenir ni élément à texte brut, ni contenu étranger, ni élément de
+tableau : la sortie est relue par le navigateur (`R-26`).
 
 **Les classes CSS du module sont en camelCase** (`meilifacetsCardImage`), pas en BEM kebab-case
 comme celles du thème du projet de test (`site-product-card`). Choix assumé du projet, appliqué à
