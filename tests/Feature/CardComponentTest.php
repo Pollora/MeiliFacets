@@ -88,7 +88,7 @@ it('binds only the template', function (): void {
     expect((string) $template->attributes(['data-product_id' => 'id']))->toBe('data-meili-attr="data-product_id:id"');
 });
 
-/** The price is what WooCommerce formatted: it is rendered as it stands. */
+/** What WooCommerce formats a price with is all on the allow list: it comes out as indexed. */
 it('renders the price markup as it stands', function (): void {
     $price = '<del aria-hidden="true"><span class="amount">50,00</span></del>'
         .'<span class="screen-reader-text">Le prix initial était : 50,00.</span>';

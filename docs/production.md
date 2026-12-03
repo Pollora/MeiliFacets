@@ -250,10 +250,9 @@ anyone holding the key.
   MeiliScout 2.5.
 - Do not widen `meiliscout/indexable_post_statuses` to drafts, private or pending posts.
 - A projector adding fields to the card makes them public: see [What gets indexed](indexing/README.md#the-card).
-- The server prints the card's price as HTML, as the index holds it; the client keeps only
-  [the elements a price is written with](customising/card.md#rules) when it writes it again. Whoever can write to the
-  index can still put markup in front of visitors through the first render: keep `MEILI_KEY` and the master key on the
-  server.
+- The card's price is written as HTML, by the server and by the browser, which both keep only
+  [the elements a price is written with](customising/card.md#rules). Whoever can write to the index still chooses what
+  every card says: keep `MEILI_KEY` and the master key on the server.
 
 ### A known structural limit
 

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { describe, it } from 'node:test'
 
 import { CardView } from '../../resources/assets/ts/results/card-view.ts'
@@ -6,6 +7,8 @@ import { Contract } from '../../resources/assets/ts/shared/contract.ts'
 import { find, listingMarkup, open } from './dom.ts'
 
 const IMAGE = 'https://example.test/creme.jpg'
+const PRICE_CASES = JSON.parse(readFileSync(new URL('../price-markup-cases.json', import.meta.url), 'utf8')) as
+    { case: string, price: string, written: string }[]
 
 describe('CardView', () => {
     const shown = (card: Record<string, unknown>) => {
@@ -54,69 +57,16 @@ describe('CardView', () => {
 
     const priceOf = (price: string) => find(shown({ price }), Contract.selector('price'))
 
-    /** What WooCommerce 10.9.4 writes, its formatting functions run with a euro after the amount. */
-    const amount = (figure: string, hidden = '') => `<span class="woocommerce-Price-amount amount"${hidden}><bdi>${figure}&nbsp;`
-        + '<span class="woocommerce-Price-currencySymbol" translate="no">€</span></bdi></span>'
-    const hidden = ' aria-hidden="true"'
-    const WOOCOMMERCE_PRICES = {
-        'a simple product': amount('32,00'),
-        'a free product': amount('0,00'),
-        'a product on sale': `<del aria-hidden="true">${amount('39,00')}</del> `
-            + '<span class="screen-reader-text">Original price was: 39,00&nbsp;€.</span>'
-            + `<ins aria-hidden="true">${amount('26,00')}</ins>`
-            + '<span class="screen-reader-text">Current price is: 26,00&nbsp;€.</span>',
-        'a variable product': `${amount('26,00', hidden)} <span aria-hidden="true">–</span> ${amount('39,00', hidden)}`
-            + '<span class="screen-reader-text">Price range: 26,00&nbsp;€ through 39,00&nbsp;€</span>',
-        'a price with its tax label': `${amount('10,00')} <small class="woocommerce-Price-taxLabel tax_label">(ex. VAT)</small>`,
-        'a price with its suffix': `${amount('10,00')} <small class="woocommerce-price-suffix">incl. VAT</small>`,
-    }
+    /** The server half is `tests/Unit/PriceMarkupTest.php`: same cases. */
+    for (const { case: title, price, written } of PRICE_CASES) {
+        it(`in a price, ${title}`, () => {
+            assert.equal(priceOf(price).innerHTML, written)
+        })
 
-    for (const [product, price] of Object.entries(WOOCOMMERCE_PRICES)) {
-        it(`keeps the markup of ${product}`, () => {
-            assert.equal(priceOf(price).innerHTML, price)
+        it(`in a price written twice, ${title}`, () => {
+            assert.equal(priceOf(written).innerHTML, written)
         })
     }
-
-    const HOSTILE_MARKUP = {
-        'an image with an error handler': '<img src="x" onerror="alert(1)">',
-        'a script': '<script>alert(1)</script>',
-        'an SVG with a load handler': '<svg onload="alert(1)"><script>alert(1)</script></svg>',
-        'a frame': '<iframe src="javascript:alert(1)"></iframe>',
-        'a link to a script': '<a href="javascript:alert(1)"></a>',
-        'a form button': '<form action="javascript:alert(1)"><button formaction="javascript:alert(1)"></button></form>',
-        'a refresh': '<meta http-equiv="refresh" content="0;url=https://example.test">',
-        'a style sheet': '<style>body { display: none }</style>',
-    }
-
-    for (const [attack, markup] of Object.entries(HOSTILE_MARKUP)) {
-        it(`writes nothing of ${attack} found in a price`, () => {
-            assert.equal(priceOf(`<bdi>12</bdi>${markup}`).innerHTML, '<bdi>12</bdi>')
-        })
-    }
-
-    it('keeps no attribute of a price element but its class, translate and aria-hidden', () => {
-        const written = priceOf('<span class="amount" onclick="alert(1)" ONMOUSEOVER="alert(1)" style="x:y" id="a"'
-            + ' data-meili="url" href="javascript:alert(1)" translate="no" aria-hidden="true">12</span>')
-
-        assert.equal(written.innerHTML, '<span class="amount" translate="no" aria-hidden="true">12</span>')
-    })
-
-    it('keeps the words of an element it does not write, however deep', () => {
-        const written = priceOf('<a href="javascript:alert(1)"><strong>From <bdi onclick="alert(1)">12</bdi></strong></a>')
-
-        assert.equal(written.innerHTML, 'From <bdi>12</bdi>')
-    })
-
-    it('leaves out a comment', () => {
-        assert.equal(priceOf('<!-- <img src="x" onerror="alert(1)"> --><bdi>12</bdi>').innerHTML, '<bdi>12</bdi>')
-    })
-
-    it('shows an escaped tag as text', () => {
-        const written = priceOf('&lt;img src="x" onerror="alert(1)"&gt;')
-
-        assert.equal(written.childElementCount, 0)
-        assert.equal(written.textContent, '<img src="x" onerror="alert(1)">')
-    })
 
     it('hands a card the id of its document, over any id the card holds', () => {
         assert.deepEqual(CardView.fieldsOf({ ID: 393, card: { title: 'Crème', id: 7 } }), { title: 'Crème', id: 393 })

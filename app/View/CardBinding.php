@@ -77,7 +77,7 @@ final readonly class CardBinding
             return CardFieldElement::absent();
         }
 
-        return CardFieldElement::of(new ComponentAttributeBag, $markup);
+        return CardFieldElement::of(new ComponentAttributeBag, new PriceMarkup()->htmlOf($markup));
     }
 
     public function onlyWith(BackedEnum|string $field): CardFieldElement
