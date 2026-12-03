@@ -7,6 +7,7 @@ namespace Modules\MeiliFacets\Search;
 use Meilisearch\Client;
 use Modules\MeiliFacets\Contracts\EngineUnavailable;
 use Modules\MeiliFacets\Contracts\SearchEngine;
+use Modules\MeiliFacets\Support\NamedEntries;
 use Throwable;
 
 final readonly class MeilisearchEngine implements SearchEngine
@@ -39,9 +40,13 @@ final readonly class MeilisearchEngine implements SearchEngine
         $searches = array_map(new MeilisearchQuery($this->index)->from(...), $queries);
 
         try {
-            return $client->multiSearch($searches)['results'] ?? [];
+            $response = $client->multiSearch($searches);
         } catch (Throwable $failure) {
             throw EngineUnavailable::unreachable($failure);
         }
+
+        $results = is_array($response) ? ($response['results'] ?? null) : null;
+
+        return is_array($results) ? array_values(array_map(NamedEntries::of(...), array_filter($results, is_array(...)))) : [];
     }
 }

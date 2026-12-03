@@ -164,3 +164,17 @@ if (! class_exists('WP_Post_Type')) {
         }
     }
 }
+
+if (! class_exists('WP')) {
+    class WP
+    {
+        /**
+         * @param  array<mixed>  $public_query_vars
+         */
+        public function __construct(public array $public_query_vars = []) {}
+    }
+}
+
+if (! class_exists('wpdb')) {
+    class wpdb {}
+}

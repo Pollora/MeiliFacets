@@ -15,6 +15,9 @@ final readonly class ServiceUnavailableHeaders
 {
     public function __construct(private ServiceUnavailable $serviceUnavailable) {}
 
+    /**
+     * @param  Closure(Request): Response  $next
+     */
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);

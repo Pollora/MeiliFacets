@@ -6,6 +6,7 @@ namespace Modules\MeiliFacets\Indexing;
 
 use Modules\MeiliFacets\Contracts\CardProjector;
 use Modules\MeiliFacets\Enums\CardField;
+use Modules\MeiliFacets\Support\Scalar;
 use WP_Post;
 
 final readonly class SummaryCardProjector implements CardProjector
@@ -37,6 +38,8 @@ final readonly class SummaryCardProjector implements CardProjector
     /** Read on every card: the theme adds its filter after the module is wired. */
     private function length(): int
     {
-        return (int) apply_filters(self::EXCERPT_LENGTH_FILTER, self::WORDPRESS_EXCERPT_LENGTH);
+        $length = apply_filters(self::EXCERPT_LENGTH_FILTER, self::WORDPRESS_EXCERPT_LENGTH);
+
+        return Scalar::asInt($length, self::WORDPRESS_EXCERPT_LENGTH);
     }
 }

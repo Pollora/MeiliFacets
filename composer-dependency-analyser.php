@@ -13,6 +13,8 @@ return $configuration
     // The module runs inside a Pollora host, which provides WooCommerce, Yoast SEO, nwidart/laravel-modules, the Laravel
     // HTTP kernel and Pollora's own packages; none is a dependency of the module.
     ->ignoreUnknownClassesRegex('~^(WC_|Yoast\\\\|Automattic\\\\|Nwidart\\\\|Illuminate\\\\(Foundation|Http)\\\\|Symfony\\\\Component\\\\HttpFoundation\\\\)~')
+    // WordPress's request class, which the preset's WordPress patterns do not match: it carries no prefix.
+    ->ignoreUnknownClasses(['WP'])
     // What illuminate/support already requires (collections, container) and the Finder of the Symfony components Laravel ships.
     ->ignoreErrorsOnPackages(['illuminate/collections', 'illuminate/container', 'symfony/finder'], [ErrorType::SHADOW_DEPENDENCY])
     // Optional by design: composer.json suggests it, and NameOrder falls back to a byte comparison without it.

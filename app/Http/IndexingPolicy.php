@@ -56,7 +56,7 @@ final readonly class IndexingPolicy
      * Any listing parameter marks a view of a page that already exists on its
      * bare path: a facet, a sort, a search term or a price bound.
      *
-     * @param  array<string, mixed>  $query
+     * @param  array<mixed>  $query
      */
     public function appliesTo(array $query): bool
     {
@@ -70,7 +70,9 @@ final readonly class IndexingPolicy
      */
     public function isSecondaryView(): bool
     {
-        return $this->page->isCurrent() && ($this->appliesTo(request()->query()) || is_paged());
+        $query = request()->query();
+
+        return $this->page->isCurrent() && ($this->appliesTo(is_array($query) ? $query : []) || is_paged());
     }
 
     private function isFilled(mixed $value): bool

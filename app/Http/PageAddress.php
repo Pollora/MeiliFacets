@@ -7,6 +7,7 @@ namespace Modules\MeiliFacets\Http;
 use Modules\MeiliFacets\Enums\QueryParameter;
 use Modules\MeiliFacets\Listing\ListingState;
 use Modules\MeiliFacets\Support\ReservedParameters;
+use Modules\MeiliFacets\Support\Scalar;
 use Modules\MeiliFacets\Support\UrlParameters;
 
 /** The address of the page a listing sits on: the path of each of its pages, and the query parameters that come with it. */
@@ -96,7 +97,7 @@ final readonly class PageAddress
     {
         $separators = preg_quote((string) ini_get('arg_separator.input'), '/');
 
-        return preg_split("/[{$separators}]/", (string) request()->server('QUERY_STRING')) ?: [];
+        return preg_split("/[{$separators}]/", Scalar::asString(request()->server('QUERY_STRING'), '')) ?: [];
     }
 
     /** PHP's own reading of the name: `post.type` and `post_type[]` both reach WordPress as `post_type`. */

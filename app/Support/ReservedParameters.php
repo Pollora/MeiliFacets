@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Modules\MeiliFacets\Support;
 
 use Modules\MeiliFacets\Enums\QueryParameter;
+use WP;
 
 /** Names a listing parameter must never take. */
 final class ReservedParameters
@@ -39,7 +40,7 @@ final class ReservedParameters
     public function wordPress(): array
     {
         if (! $this->wordPressHasInitialised()) {
-            return array_values($this->declaredQueryVars());
+            return $this->declaredQueryVars();
         }
 
         return $this->wordPress ??= array_values(array_unique($this->filteredQueryVars()));
@@ -116,25 +117,38 @@ final class ReservedParameters
     }
 
     /**
-     * @return array<int, string>
+     * @return list<string>
      */
     private function declaredQueryVars(): array
     {
         global $wp;
 
-        return $wp->public_query_vars ?? [];
+        return $wp instanceof WP ? $this->namesIn($wp->public_query_vars) : [];
     }
 
     /**
-     * @return array<int, string>
+     * @return list<string>
      */
     private function filteredQueryVars(): array
     {
+        $declared = $this->declaredQueryVars();
+
         if ($this->requestWasParsed()) {
-            return $this->declaredQueryVars();
+            return $declared;
         }
 
-        return apply_filters(self::QUERY_VARS_FILTER, $this->declaredQueryVars());
+        $filtered = apply_filters(self::QUERY_VARS_FILTER, $declared);
+
+        return is_array($filtered) ? $this->namesIn($filtered) : $declared;
+    }
+
+    /**
+     * @param  array<mixed>  $vars
+     * @return list<string>
+     */
+    private function namesIn(array $vars): array
+    {
+        return array_values(array_filter($vars, is_string(...)));
     }
 
     /** Filtered before `init`, WooCommerce keeps its filter parameters for good, without the product taxonomies. */

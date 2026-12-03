@@ -41,7 +41,7 @@ final readonly class SortFilter
     }
 
     /**
-     * @param  array<string, array<string, int>>  $distribution  field to value to count
+     * @param  array<array<int>>  $distribution  field to value to count
      */
     public function matchesIn(array $distribution): int
     {

@@ -176,7 +176,7 @@ final class ListingWordPressTest extends TestCase
         $lookup = $this->lookupTable(inUse: true, regenerating: false);
         WordPress::fake('wc_get_attribute_taxonomy_names', ['a' => 'pa_color', 'b' => 'pa_size', 'c' => 'pa_material']);
         WordPress::fake('wc_get_container', $lookup);
-        $GLOBALS['wpdb'] = new class
+        $GLOBALS['wpdb'] = new class extends \wpdb
         {
             public ?string $query = null;
 

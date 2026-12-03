@@ -56,7 +56,7 @@ final class CurrentListing
     /**
      * The page is the one WordPress resolved from `/page/N`: a page parameter in the query is not read.
      *
-     * @return array<string, mixed>
+     * @return array<mixed>
      */
     private function requestQuery(): array
     {
@@ -64,6 +64,8 @@ final class CurrentListing
 
         $paged = get_query_var(PageAddress::PAGED_QUERY_VAR);
 
-        return [...request()->query(), $page => is_scalar($paged) ? (string) $paged : ''];
+        $query = request()->query();
+
+        return [...is_array($query) ? $query : [], $page => is_scalar($paged) ? (string) $paged : ''];
     }
 }

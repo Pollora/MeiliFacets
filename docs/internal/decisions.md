@@ -371,6 +371,16 @@ Ce que ça coûte : un balisage de test à tenir aligné sur les vues Blade. Le 
 en couvre la structure, les tests `Feature` en couvrent le rendu réel — la dérive possible porte
 sur les états initiaux, pas sur les crochets.
 
+### PHPStan au niveau 10 : un fichier de stubs local, sans dépendance (2026-12-02)
+
+Validé sous `R-254`. Le module est analysé sans son hôte : `phpstan.stubs.php`, à la racine, déclare ce
+qu'il en prend, signatures et types PHPDoc recopiés de la source citée au-dessus de chacune. Ni
+Larastan ni paquet de stubs ajouté.
+
+Ce que ça coûte : les signatures sont à recopier quand Laravel, Symfony, Yoast SEO ou WooCommerce les
+changent — rien ne le détecte. Une classe n'y porte que les membres que le module atteint : en
+utiliser un autre est signalé tant qu'il n'est pas recopié.
+
 ### Contrat `data-meili` (2026-09-04)
 
 Le client adresse des attributs `data-meili`, jamais des classes, et la racine porte une version

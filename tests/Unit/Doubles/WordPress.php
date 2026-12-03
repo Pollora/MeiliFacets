@@ -27,10 +27,11 @@ final class WordPress
     /** @var array<string, mixed> */
     public static array $config = [];
 
-    /** @var array<string, mixed> */
-    public static array $query = [];
+    /** @var array<mixed>|string|null */
+    public static array|string|null $query = [];
 
-    public static string $queryString = '';
+    /** @var array<mixed>|string|null */
+    public static array|string|null $queryString = '';
 
     public static function boot(): void
     {

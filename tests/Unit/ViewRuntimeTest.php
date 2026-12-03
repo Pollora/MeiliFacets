@@ -104,6 +104,20 @@ final class ViewRuntimeTest extends TestCase
     }
 
     #[Test]
+    public function it_keeps_its_own_fetch_priority_when_the_filter_answers_no_text(): void
+    {
+        file_put_contents($this->public.'/'.ScriptModule::Listing->source(), 'export {}');
+        WordPress::fake('apply_filters', static fn (string $hook, mixed $value): mixed => $hook === ClientScript::PRIORITY_FILTER ? null : $value);
+        WordPress::fake('add_filter', null);
+        $script = new ClientScript(new BrowserConnection('https://e.test', 'k', 'posts'));
+
+        $script->require(ScriptModule::Listing, 'shop', static fn (): array => []);
+
+        [, $enqueued] = array_values(array_filter(WordPress::$log, static fn (array $call): bool => $call[0] === 'wp_enqueue_script_module'))[0];
+        $this->assertSame(['fetchpriority' => 'low'], $enqueued[4]);
+    }
+
+    #[Test]
     public function it_enqueues_a_bundle_once_and_hands_it_one_description_per_root(): void
     {
         file_put_contents($this->public.'/'.ScriptModule::Listing->source(), 'export {}');

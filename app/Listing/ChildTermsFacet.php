@@ -24,8 +24,8 @@ final readonly class ChildTermsFacet extends Facet
     }
 
     /**
-     * @param  array<string, int>  $distribution
-     * @return array<string, int>
+     * @param  array<array-key, int>  $distribution
+     * @return array<array-key, int>
      */
     public function within(array $distribution, TermScope $scope): array
     {

@@ -1,10 +1,11 @@
 includes:
     - vendor/pollora/harness/presets/phpstan/base.neon
     - phpstan-baseline.neon
-    # Larastan is not included: the module is analysed on its own, without the host application it is installed in.
+    # Larastan is not included: the module is analysed on its own, without the host application it is installed in
+    # (phpstan.stubs.php declares what it takes from it).
 
 parameters:
-    level: 9
+    level: 10
     paths:
         - app
     excludePaths:
@@ -15,12 +16,6 @@ parameters:
         # WooCommerce is the shop the module indexes; it is not a Composer dependency of the module.
         - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
         - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
-    ignoreErrors:
-        # The module runs inside a Pollora host, which provides the Laravel helpers, nwidart/laravel-modules, the Laravel
-        # HTTP kernel and Yoast SEO. None of them is installed when the module is analysed alone.
-        -
-            identifier: function.notFound
-            message: '#^Function (view|config|config_path|public_path|asset|report|request|rescue|app|module_path|YoastSEO) not found\.$#'
-        -
-            identifier: class.notFound
-            message: '#(Yoast\\|Symfony\\Component\\HttpFoundation\\|Illuminate\\Http\\Request|Illuminate\\Foundation\\|Nwidart\\|Automattic\\WooCommerce\\Internal\\)#'
+        # What the host application provides: Laravel, nwidart/laravel-modules, Symfony and Yoast SEO. None of them is
+        # installed when the module is analysed alone.
+        - phpstan.stubs.php

@@ -205,7 +205,7 @@ final class HttpLayerTest extends TestCase
     #[Test]
     public function it_carries_only_the_listing_and_wordpress_parameters_between_pages(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s', 'post_type', 'paged']];
+        $GLOBALS['wp'] = new \WP(['s', 'post_type', 'paged']);
         WordPress::$queryString = 'f_brand=acme&q=shoes&add-to-cart=12&paged=3&pg=2&s=ab&post_type[]=product&utm_source=x';
 
         $this->assertSame(
@@ -217,7 +217,7 @@ final class HttpLayerTest extends TestCase
     #[Test]
     public function it_links_to_the_bare_path_when_no_parameter_travels(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => []];
+        $GLOBALS['wp'] = new \WP([]);
         WordPress::$queryString = 'add-to-cart=12';
 
         $this->assertSame('', $this->address()->linkedQuery());
@@ -226,7 +226,7 @@ final class HttpLayerTest extends TestCase
     #[Test]
     public function it_keeps_the_wordpress_parameters_the_listing_does_not_handle_itself(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s', 'post_type', 'paged']];
+        $GLOBALS['wp'] = new \WP(['s', 'post_type', 'paged']);
         WordPress::$queryString = 's=ab&post_type=product&paged=2&q=x';
 
         $this->assertSame('post_type=product', $this->address()->queryWithout(['s']));
@@ -236,7 +236,7 @@ final class HttpLayerTest extends TestCase
     #[Test]
     public function it_reads_no_pair_from_an_empty_query_string(): void
     {
-        $GLOBALS['wp'] = (object) ['public_query_vars' => ['s']];
+        $GLOBALS['wp'] = new \WP(['s']);
         WordPress::$queryString = '';
 
         $this->assertSame('', $this->address()->queryWithout([]));
