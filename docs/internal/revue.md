@@ -853,7 +853,7 @@ donnée, n'est pas une sécurité — c'est un mensonge qui tient debout les tes
 
 ## 4. Constats — sécurité
 
-### R-26 · 🟠 · à trancher (Q-11) · 2026-09-06 — le prix est du HTML non filtré, et la doc dit le contraire
+### R-26 · 🟠 · **tranché le 2026-12-02**, recette sur un hôte à faire · ouvert le 2026-09-06 — le prix est du HTML non filtré, et la doc dit le contraire
 
 `Card::$price` est un `HtmlString` construit depuis le champ `card.price` de l'index, rendu tel
 quel. La décision de ne pas filtrer est argumentée et défendable (`decisions.md`, `pieges.md` §
@@ -885,6 +885,14 @@ l'identique ; onze cas échouent sans le correctif. **Non fait** : le premier re
 profondeur ; ni navigateur réel ni suite Feature. *Coût* : un lien, une image, un `style` ou un `data-*` ajoutés au
 prix (suffixe, extension) disparaissent à la réécriture par le client, et diffèrent alors du premier rendu ; la
 liste est à revoir si WooCommerce change son balisage. Client à republier (`dist/`).
+
+**Au 2026-12-02** (suite) : la proposition est acceptée par l'utilisateur, qui fusionne #48 et demande le côté
+serveur ; la décision « Markup du prix » est renversée (`decisions.md`). `CardBinding::price()` passe le champ par
+`View\PriceMarkup` (`Dom\HTMLDocument`, même algorithme HTML5 que le navigateur ; `wp_kses` écarté : la suite
+autonome ne peut pas l'exécuter, il garde le texte d'un `script` et les commentaires). **Observé** (suite `Unit`,
+PHP 8.4 et 8.5) : les cas partagés `tests/price-markup-cases.json` sortent identiques des deux côtés ; 26 tests
+échouent sans l'appel dans `CardBinding`. **Non fait** : suite `Feature`, page rendue sur un hôte, navigateur réel,
+prix réels d'un produit groupé ou d'une extension de prix.
 
 ### R-27 · 🟡 · **fermé le 2026-09-25** · ouvert le 2026-09-06 — `searchableAttributes` reste à `["*"]`
 
@@ -11655,7 +11663,7 @@ L'état intermédiaire actuel — le paramètre agit sans que rien ne l'affiche 
 La wishlist a disparu de l'archive produit et la doc annonce l'inverse. *Cite : R-45.*
 *Répondue le 2026-09-30 (`R-203`) : celle du thème, comme `decisions.md` le disait ; le module la rend possible par la liaison d'attributs, sans rien connaître d'elle.*
 
-**Q-11 · Le prix reste-t-il du HTML non filtré ?**
+**Q-11 · ~~Le prix reste-t-il du HTML non filtré ?~~** — **répondu le 2026-12-02 : non, liste blanche des deux côtés, voir R-26.**
 La décision est argumentée et je ne la conteste pas ; il faut soit la confirmer et purger la doc
 contradictoire, soit poser le seuil auquel on refiltre. *Cite : R-26.*
 
@@ -11831,7 +11839,7 @@ parallèle : il ne touche pas au rendu.
 | --- | --- | --- | --- |
 | T-01 | Cadrage : rôle du module, dépôt, méthode | R-38 (partiel) | **fait** — D-01, D-02, D-03 |
 | T-02 | Trancher Q-05, Q-06, Q-10 (forme du listing) | R-10, R-11, R-45 | fait — Q-05 et Q-06 réglées par D-07, Q-10 par `R-203` (2026-09-30) |
-| T-03 | Trancher Q-03 et Q-11 (modèle de sécurité) | R-26, R-27, R-28 | à faire — Q-11 tranchée dans `decisions.md`, non marquée (R-26) |
+| T-03 | Trancher Q-03 et Q-11 (modèle de sécurité) | R-26, R-27, R-28 | à faire — Q-11 répondue le 2026-12-02 (R-26), reste Q-03 |
 | T-04 | Fixer le calendrier de montée de version du moteur (Q-12) | R-41 | **sans objet** — pas de production (Louis, 2026-10-19) |
 | T-31 | Fixer la ligne fonctionnement / apparence de la feuille de style (Q-28) | R-53 | **fait** — Q-28 répondue, R-53 fermé |
 | T-32 | Fixer le critère de recette du socle (Q-04b) | — | à faire |

@@ -1,0 +1,182 @@
+[
+    {
+        "case": "a simple product keeps its markup",
+        "price": "<span class=\"woocommerce-Price-amount amount\"><bdi>32,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span>",
+        "written": "<span class=\"woocommerce-Price-amount amount\"><bdi>32,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span>"
+    },
+    {
+        "case": "a free product keeps its markup",
+        "price": "<span class=\"woocommerce-Price-amount amount\"><bdi>0,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span>",
+        "written": "<span class=\"woocommerce-Price-amount amount\"><bdi>0,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span>"
+    },
+    {
+        "case": "a product on sale keeps its markup",
+        "price": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></del> <span class=\"screen-reader-text\">Original price was: 39,00&nbsp;€.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></ins><span class=\"screen-reader-text\">Current price is: 26,00&nbsp;€.</span>",
+        "written": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></del> <span class=\"screen-reader-text\">Original price was: 39,00&nbsp;€.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></ins><span class=\"screen-reader-text\">Current price is: 26,00&nbsp;€.</span>"
+    },
+    {
+        "case": "a variable product keeps its markup",
+        "price": "<span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <span aria-hidden=\"true\">–</span> <span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span><span class=\"screen-reader-text\">Price range: 26,00&nbsp;€ through 39,00&nbsp;€</span>",
+        "written": "<span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <span aria-hidden=\"true\">–</span> <span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span><span class=\"screen-reader-text\">Price range: 26,00&nbsp;€ through 39,00&nbsp;€</span>"
+    },
+    {
+        "case": "a price with its tax label keeps its markup",
+        "price": "<span class=\"woocommerce-Price-amount amount\"><bdi>10,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <small class=\"woocommerce-Price-taxLabel tax_label\">(ex. VAT)</small>",
+        "written": "<span class=\"woocommerce-Price-amount amount\"><bdi>10,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <small class=\"woocommerce-Price-taxLabel tax_label\">(ex. VAT)</small>"
+    },
+    {
+        "case": "a price with its suffix keeps its markup",
+        "price": "<span class=\"woocommerce-Price-amount amount\"><bdi>10,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <small class=\"woocommerce-price-suffix\">incl. VAT</small>",
+        "written": "<span class=\"woocommerce-Price-amount amount\"><bdi>10,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <small class=\"woocommerce-price-suffix\">incl. VAT</small>"
+    },
+    {
+        "case": "a theme's sale price keeps its markup",
+        "price": "<del aria-hidden=\"true\"><span class=\"amount\">50,00</span></del><span class=\"screen-reader-text\">Le prix initial était : 50,00.</span>",
+        "written": "<del aria-hidden=\"true\"><span class=\"amount\">50,00</span></del><span class=\"screen-reader-text\">Le prix initial était : 50,00.</span>"
+    },
+    {
+        "case": "a bare sale price keeps its markup",
+        "price": "<del><span class=\"amount\"><bdi>42,00</bdi></span></del><ins><span class=\"amount\"><bdi>21,00</bdi></span></ins>",
+        "written": "<del><span class=\"amount\"><bdi>42,00</bdi></span></del><ins><span class=\"amount\"><bdi>21,00</bdi></span></ins>"
+    },
+    {
+        "case": "a price in words keeps its words",
+        "price": "Free!",
+        "written": "Free!"
+    },
+    {
+        "case": "the sale price WooCommerce writes, entities included",
+        "price": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">&euro;</span></bdi></span></del> <span class=\"screen-reader-text\">Original price was: 39,00&nbsp;&euro;.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">&euro;</span></bdi></span></ins><span class=\"screen-reader-text\">Current price is: 26,00&nbsp;&euro;.</span>",
+        "written": "<del aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></del> <span class=\"screen-reader-text\">Original price was: 39,00&nbsp;€.</span><ins aria-hidden=\"true\"><span class=\"woocommerce-Price-amount amount\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span></ins><span class=\"screen-reader-text\">Current price is: 26,00&nbsp;€.</span>"
+    },
+    {
+        "case": "the price range WooCommerce writes, entities included",
+        "price": "<span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">&euro;</span></bdi></span> <span aria-hidden=\"true\">&ndash;</span> <span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">&euro;</span></bdi></span><span class=\"screen-reader-text\">Price range: 26,00&nbsp;&euro; through 39,00&nbsp;&euro;</span>",
+        "written": "<span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>26,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span> <span aria-hidden=\"true\">–</span> <span class=\"woocommerce-Price-amount amount\" aria-hidden=\"true\"><bdi>39,00&nbsp;<span class=\"woocommerce-Price-currencySymbol\" translate=\"no\">€</span></bdi></span><span class=\"screen-reader-text\">Price range: 26,00&nbsp;€ through 39,00&nbsp;€</span>"
+    },
+    {
+        "case": "nothing is written of an image with an error handler",
+        "price": "<bdi>12</bdi><img src=\"x\" onerror=\"alert(1)\">",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a script",
+        "price": "<bdi>12</bdi><script>alert(1)</script>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of an SVG with a load handler",
+        "price": "<bdi>12</bdi><svg onload=\"alert(1)\"><script>alert(1)</script></svg>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a frame",
+        "price": "<bdi>12</bdi><iframe src=\"javascript:alert(1)\"></iframe>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a link to a script",
+        "price": "<bdi>12</bdi><a href=\"javascript:alert(1)\"></a>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a form button",
+        "price": "<bdi>12</bdi><form action=\"javascript:alert(1)\"><button formaction=\"javascript:alert(1)\"></button></form>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a refresh",
+        "price": "<bdi>12</bdi><meta http-equiv=\"refresh\" content=\"0;url=https://example.test\">",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "nothing is written of a style sheet",
+        "price": "<bdi>12</bdi><style>body { display: none }</style>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a frame go with it",
+        "price": "<bdi>12</bdi><iframe>words</iframe>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a formula go with it",
+        "price": "<bdi>12</bdi><math><mi>words</mi></math>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a script fallback go with it",
+        "price": "<bdi>12</bdi><noscript>words</noscript>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of an embedded object go with it",
+        "price": "<bdi>12</bdi><object>words</object>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a script go with it",
+        "price": "<bdi>12</bdi><script>words</script>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a style sheet go with it",
+        "price": "<bdi>12</bdi><style>words</style>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a drawing go with it",
+        "price": "<bdi>12</bdi><svg><text>words</text></svg>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a template go with it",
+        "price": "<bdi>12</bdi><template><span>words</span></template>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "the words of a text area go with it",
+        "price": "<bdi>12</bdi><textarea>words</textarea>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "a price element keeps its class, translate and aria-hidden only",
+        "price": "<span class=\"amount\" onclick=\"alert(1)\" ONMOUSEOVER=\"alert(1)\" style=\"x:y\" id=\"a\" data-meili=\"url\" href=\"javascript:alert(1)\" translate=\"no\" aria-hidden=\"true\">12</span>",
+        "written": "<span class=\"amount\" translate=\"no\" aria-hidden=\"true\">12</span>"
+    },
+    {
+        "case": "an element that is not written keeps its words, however deep",
+        "price": "<a href=\"javascript:alert(1)\"><strong>From <bdi onclick=\"alert(1)\">12</bdi></strong></a>",
+        "written": "From <bdi>12</bdi>"
+    },
+    {
+        "case": "table markup keeps its words",
+        "price": "<table><tr><td><bdi>12</bdi></td></tr></table>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "table cells outside a table keep their words",
+        "price": "<tr><td>12</td></tr>",
+        "written": "12"
+    },
+    {
+        "case": "a comment is left out",
+        "price": "<!-- <img src=\"x\" onerror=\"alert(1)\"> --><bdi>12</bdi>",
+        "written": "<bdi>12</bdi>"
+    },
+    {
+        "case": "an escaped tag stays text",
+        "price": "&lt;img src=\"x\" onerror=\"alert(1)\"&gt;",
+        "written": "&lt;img src=\"x\" onerror=\"alert(1)\"&gt;"
+    },
+    {
+        "case": "an element left open is closed",
+        "price": "<span class=\"amount\"><bdi>12",
+        "written": "<span class=\"amount\"><bdi>12</bdi></span>"
+    },
+    {
+        "case": "a closing tag of the page is ignored",
+        "price": "</div></article><bdi>12</bdi></div>",
+        "written": "<bdi>12</bdi>"
+    }
+]

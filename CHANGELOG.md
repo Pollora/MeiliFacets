@@ -28,12 +28,12 @@ What to change in a project when moving from one version to the next is in
 
 ### Security
 
-- The browser no longer writes a card's price as raw HTML (issue #41). It rebuilds it from an allow list: the
-  elements `span`, `bdi`, `del`, `ins` and `small`, with their `class`, `translate` and `aria-hidden`. Any other
-  element gives way to the words it holds, and a `script`, `style`, `template`, `iframe`, `object`, `noscript`,
-  `textarea`, `svg` or `math` goes with its content. A link, an image or another attribute that a price suffix or a
-  plugin puts in a price is gone from the cards the browser writes. The server's first render is unchanged. Publish
-  the assets again.
+- A card's price is no longer written as raw HTML, by the server or by the browser (issue #41). Both rebuild it from
+  the same allow list: the elements `span`, `bdi`, `del`, `ins` and `small`, with their `class`, `translate` and
+  `aria-hidden`. Any other element gives way to the words it holds, and a `script`, `style`, `template`, `iframe`,
+  `object`, `noscript`, `textarea`, `svg` or `math` goes with its content. A link, an image or another attribute that a
+  price suffix or a plugin puts in a price is gone from the cards. The module now requires `ext-dom`, which Pollora
+  already requires. Publish the assets again.
 
 ## [0.6.0](https://github.com/Pollora/MeiliFacets/releases/tag/0.6.0) - 2026-11-24
 

@@ -25,6 +25,7 @@
     ],
     "require": {
         "php": "^8.4",
+        "ext-dom": "*",
         "amphibee/meiliscout": "^2.6.1",
         "composer/installers": "^2.0",
         "illuminate/console": "^13.35",
@@ -62,7 +63,6 @@
         }
     },
     "require-dev": {
-        "ext-dom": "*",
         "driftingly/rector-laravel": "^2.6",
         "laravel/pint": "^1.30",
         "pestphp/pest": "^5.0",
