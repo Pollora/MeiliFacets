@@ -36,7 +36,7 @@ php artisan meilifacets:check-assets
 | --- | --- | --- |
 | PHP | 8.4 or later | with `ext-dom`, which Pollora already requires |
 | Pollora | 13.x from 13.35.3 (`pollora/framework` `>=13.35.3 <14`), on Laravel 13 | Laravel modules (`nwidart/laravel-modules`) ship with Pollora: nothing to install. Plugins › Modules shows when a newer MeiliFacets is available |
-| MeiliScout | `amphibee/meiliscout` 2.6.1 or later | a WordPress plugin; it builds and pushes the documents |
+| MeiliScout | `pollora/meiliscout` 2.8 or later | a WordPress plugin; it builds and pushes the documents |
 | Meilisearch | a server reachable from PHP and from the browser | see [Engine version](production.md#engine-version) |
 | WooCommerce | for the product listing | 9.8 for grouped product prices, 9.9 to switch off WooCommerce's own filtering of the shop query. The site search runs without WooCommerce |
 | Permalinks | any structure but "Plain" | the pagination links lead to `/page/N`; `php artisan meilifacets:check-parameters` fails without them |

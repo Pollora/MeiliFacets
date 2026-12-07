@@ -26,7 +26,7 @@
     "require": {
         "php": "^8.4",
         "ext-dom": "*",
-        "amphibee/meiliscout": "^2.6.1",
+        "pollora/meiliscout": "^2.8",
         "composer/installers": "^2.0",
         "illuminate/console": "^13.35",
         "illuminate/contracts": "^13.35",
