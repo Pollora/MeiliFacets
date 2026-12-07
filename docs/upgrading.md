@@ -8,6 +8,9 @@ changes is in the [changelog](../CHANGELOG.md).
 
 ## Unreleased
 
+- **MeiliScout is now `pollora/meiliscout`** (2.8 or later); the module requires it in place of `amphibee/meiliscout`.
+  Same plugin, same folder, nothing to re-index. A project that requires the old name itself swaps it:
+  `composer remove amphibee/meiliscout --no-update`, then `composer require pollora/meiliscout:^2.8 -W`.
 - **Run `php artisan module:publish MeiliFacets`, then clear the page cache.** The browser script changed.
 - **A price that carries more than WooCommerce's own markup** (a link or an image in the price display suffix, a
   plugin adding `style` or `data-*` to the price) loses it in every card, from the first render. Clearing the page cache

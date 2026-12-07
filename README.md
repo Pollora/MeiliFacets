@@ -42,7 +42,7 @@ whole sequence is in [Installation](docs/installation.md).
 | --- | --- |
 | PHP | 8.4 or later, with `ext-dom` |
 | Framework | Pollora 13.x from 13.35.3 (`pollora/framework` `>=13.35.3 <14`), on Laravel 13. Laravel modules (`nwidart/laravel-modules`) ship with Pollora |
-| Indexing | MeiliScout (`amphibee/meiliscout`), a WordPress plugin, 2.6.1 or later |
+| Indexing | MeiliScout (`pollora/meiliscout`), a WordPress plugin, 2.8 or later |
 | Engine | a Meilisearch server |
 | Products | WooCommerce, for the product listing and its prices. The site search works without it |
 | Permalinks | any structure but "Plain", for the pagination links of a listing |
@@ -82,7 +82,7 @@ Two features, both served by Meilisearch:
   and any indexed custom post type, with a result count and a link to the full results.
 
 What it does not do: it does not index anything itself, and it does not replace WordPress's routing or templates.
-[MeiliScout](https://github.com/AmphiBee/meiliscout), a WordPress plugin, builds and pushes the documents.
+[MeiliScout](https://github.com/Pollora/MeiliScout), a WordPress plugin, builds and pushes the documents.
 
 ## How it works
 
