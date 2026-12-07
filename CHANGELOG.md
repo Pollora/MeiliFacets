@@ -11,7 +11,7 @@ What to change in a project when moving from one version to the next is in
 
 ### Changed
 
-- MeiliScout moved to Pollora: the module requires `pollora/meiliscout` 2.8 or later instead of `amphibee/meiliscout`.
+- MeiliScout moved to Pollora: the module requires `pollora/meiliscout` 2.8 or later, 3.x included, instead of `amphibee/meiliscout`.
 - A value of the wrong type coming from outside is left out instead of raising a `TypeError` or being passed on:
   a term that is not an array in a document being indexed, a name that is not a string in
   `meilifacets.displayed_attributes`, in MeiliScout's indexed post types or in its attribute lists, a part of an
