@@ -9,6 +9,11 @@ What to change in a project when moving from one version to the next is in
 
 ## [Unreleased]
 
+## [0.7.0](https://github.com/Pollora/MeiliFacets/releases/tag/0.7.0) - 2026-12-07
+
+The module follows MeiliScout to Pollora and works with its 3.x, a card's price is no longer written as raw HTML, and
+a value of the wrong type coming from outside is left out instead of breaking the page.
+
 ### Changed
 
 - MeiliScout moved to Pollora: the module requires `pollora/meiliscout` 2.8 or later, 3.x included, instead of `amphibee/meiliscout`.

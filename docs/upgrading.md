@@ -4,11 +4,14 @@ This page lists, for each release, what a project has to change when it updates 
 changes is in the [changelog](../CHANGELOG.md).
 
 0.1.0 was the first release, a beta; 0.2.0 is the second; 0.2.1 is the third; 0.2.2 is the fourth; 0.2.3 is the fifth;
-0.2.4 is the sixth; 0.3.0 is the seventh; 0.4.0 is the eighth; 0.5.0 is the ninth; 0.6.0 is the tenth.
+0.2.4 is the sixth; 0.3.0 is the seventh; 0.4.0 is the eighth; 0.5.0 is the ninth; 0.6.0 is the tenth; 0.7.0 is the
+eleventh.
 
-## Unreleased
+## 0.7.0
 
-- **MeiliScout is now `pollora/meiliscout`** (2.8 or later); the module requires it in place of `amphibee/meiliscout`.
+- **Require `pollora/meilifacets:^0.7`**: `composer require pollora/meilifacets:^0.7 -W`. Below 1.0, `^0.6` does not
+  reach 0.7.
+- **MeiliScout is now `pollora/meiliscout`** (2.8 or later, 3.x included); the module requires it in place of `amphibee/meiliscout`.
   Same plugin, same folder, nothing to re-index. A project that requires the old name itself swaps it:
   `composer remove amphibee/meiliscout --no-update`, then `composer require pollora/meiliscout:^2.8 -W`.
 - **Run `php artisan module:publish MeiliFacets`, then clear the page cache.** The browser script changed.
