@@ -97,8 +97,8 @@ Run from the module's repository.
 | `composer lint` | Pint, in test mode |
 | `composer fix` | Pint |
 | `composer refactor` | Rector, dry run |
-| `composer test` | PHPUnit, `Unit` suite |
-| `composer test:host` | PHPUnit, `Feature` suite (needs a host application) |
+| `composer test` | Pest, `Unit` suite |
+| `composer test:host` | Pest, `Feature` suite (needs a host application) |
 | `composer lint:js` / `npm run lint` | ESLint on `bundle.ts`, `playwright.config.ts`, `resources/assets/ts`, `tests/ts` and `tests/playwright` |
 | `composer types:js` / `npm run typecheck` | TypeScript type check, sources, client tests and browser tests |
 | `composer test:js` / `npm test` | Node's test runner on `tests/ts`, with coverage thresholds |

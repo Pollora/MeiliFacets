@@ -182,7 +182,7 @@ composer build   # rebuild resources/assets/dist after changing the client
 ```
 
 The `Feature` tests render Blade views and need a host application. Run them from a Pollora project where the module
-is installed, with a PHPUnit suite that includes `Modules/MeiliFacets/tests/Feature`.
+is installed, with a Pest suite that includes `Modules/MeiliFacets/tests/Feature`.
 
 Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Before opening a pull request,
 `composer check` and the `Feature` tests should both pass. The current release is 0.7.0, a beta: see the
