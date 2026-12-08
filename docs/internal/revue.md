@@ -11568,6 +11568,15 @@ Reste hors analyse : `app/Providers/MeiliFacetsServiceProvider.php`, exclu comme
 Observé : PHPStan 0 erreur au niveau 10 (120 avant), tests unitaires Pest verts. La suite `Feature`
 (application hôte), un WordPress réel et le navigateur n'ont pas été lancés.
 
+### R-255 · 🟡 · **fermé le 2026-12-08** · ouvert le 2026-12-08 — `composer test` lançait PHPUnit sur une suite Pest
+
+Les scripts `test` et `test:host` appelaient `phpunit`, qui s'arrête sur le premier fichier Pest (« Pest must be run
+through its own binary ») : `composer check` n'allait pas au-delà. Ils appellent `pest`.
+
+Observé : `composer check` vert de bout en bout (1189 tests PHP, client, bundle à jour). La suite `Feature`
+(application hôte) n'a pas été lancée ; les commandes hôte `vendor/bin/phpunit --testsuite Modules` de `CLAUDE.md` et
+de `.claude/` restent à vérifier depuis un projet.
+
 ---
 
 ## 10. Questions ouvertes
