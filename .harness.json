@@ -10,8 +10,8 @@
     "ratchet": {
         "phpstan_level": "max",
         "phpstan_baseline": 0,
-        "coverage": 92,
+        "coverage": 93,
         "type_coverage": 99.8,
-        "msi": 87
+        "msi": 89
     }
 }
